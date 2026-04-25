@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti...</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <section class="hero-section" id="hero">
+        <div class="container">
+        <!-- Initial Text -->
+        <h1 class="glow-text" id="instruction">Toca el sobre...</h1>
+
+        <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <div class="lines"></div>
+                        <div class="lines"></div>
+                        <div class="lines"></div>
+                        <div class="lines"></div>
+                    </div>
+                </div>
+                <div class="pocket"></div>
+            </div>
+            <div class="glowing-heart"></div>
+        </div>
+
+        <!-- The Modal/Glass card that appears to read the letter -->
+        <div class="letter-modal" id="letter-modal">
+            <div class="glass-card">
+                <h2 class="title">Mi Amor,</h2>
+                <div class="message-container">
+                    <p id="typed-message"></p>
+                </div>
+                <div class="signature">Con todo mi corazón ❤️</div>
+                
+                <div class="mini-windows-triggers" id="triggers-container">
+                    <button class="glass-btn" data-window="window-1">💖 Razones</button>
+                    <button class="glass-btn" data-window="window-2">📸 Recuerdos</button>
+                    <button class="glass-btn" data-window="window-3">✨ Un secreto</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventanitas -->
+        <div class="ventanitas-container" id="ventanitas-container">
+            <div class="ventanita glass-window" id="window-1">
+                <div class="window-header">
+                    <span>Razones para amarte</span>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="window-content">
+                    <ul class="reasons-list">
+                        <li>Tu sonrisa que ilumina mis días grises.</li>
+                        <li>La forma en que me haces reír sin esfuerzo.</li>
+                        <li>Tu corazón tan bondadoso y cálido.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="ventanita glass-window" id="window-2">
+                <div class="window-header">
+                    <span>Nuestros recuerdos</span>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="window-content memory-content">
+                    <div class="photo-placeholder">📷 Inserta tu foto aquí</div>
+                    <p>Cada momento contigo es un tesoro.</p>
+                </div>
+            </div>
+
+            <div class="ventanita glass-window" id="window-3">
+                <div class="window-header">
+                    <span>Un secreto...</span>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="window-content secret-content">
+                    <p>A veces te miro cuando no te das cuenta y pienso en la suerte que tengo de tenerte. 🤫</p>
+                </div>
+            </div>
+        </div>
+        </div>
+    
+        <!-- Scroll indicator here -->
+        <div class="scroll-indicator" id="scroll-indicator">
+            <span>Desliza hacia abajo</span>
+            <div class="arrow">↓</div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: LÍNEA DE TIEMPO -->
+    <section class="extended-section hidden-section" id="timeline-section">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-panel">
+                    <h3>El Primer Día</h3>
+                    <p>Cuando nuestras miradas se cruzaron por primera vez. Supe que había algo especial.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-panel">
+                    <h3>Nuestro Primer Beso</h3>
+                    <p>Un momento mágico donde el tiempo se detuvo por completo.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content glass-panel">
+                    <h3>Hoy</h3>
+                    <p>Cada día me enamoro más de ti. Y esto es solo el principio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: GALERÍA -->
+    <section class="extended-section hidden-section" id="gallery-section">
+        <h2 class="section-title">Momentos Especiales</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item glass-panel">
+                <div class="img-placeholder">📷</div>
+                <p>Esa tarde inolvidable.</p>
+            </div>
+            <div class="gallery-item glass-panel">
+                <div class="img-placeholder">📷</div>
+                <p>Nuestra canción favorita.</p>
+            </div>
+            <div class="gallery-item glass-panel">
+                <div class="img-placeholder">📷</div>
+                <p>Siempre juntos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONTADOR FINAL -->
+    <section class="extended-section hidden-section" id="counter-section">
+        <h2 class="section-title">Y contando...</h2>
+        <div class="counter-box glass-panel">
+            <div class="counter-number" id="days-counter">0</div>
+            <div class="counter-label">Días de Felicidad</div>
+        </div>
+        <p class="final-message">Te amaré por siempre. ❤️</p>
+    </section>
+
+    <!-- Background Music (Audio) -->
+    <audio id="bg-music" loop preload="auto">
+        <!-- Música de piano romántica de Pixabay (libre de derechos) -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_349d375bb4.mp3?filename=romantic-piano-114382.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
