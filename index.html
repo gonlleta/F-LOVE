@@ -10,6 +10,17 @@
 <body>
     <div class="particles" id="particles"></div>
 
+    <!-- 1. Reproductor de Música -->
+    <div class="music-player glass-panel" id="music-player">
+        <div class="vinyl-record" id="vinyl-record">
+            <div class="vinyl-center"></div>
+        </div>
+        <div class="player-controls">
+            <span class="song-title">Risk It All</span>
+            <button id="play-pause-btn">⏸️</button>
+        </div>
+    </div>
+
     <section class="hero-section" id="hero">
         <div class="container">
         <!-- Initial Text -->
@@ -94,6 +105,15 @@
         </div>
     </section>
 
+    <!-- 5. MAPA ESTELAR (Nuevo) -->
+    <section class="extended-section hidden-section" id="starmap-section">
+        <h2 class="section-title">Bajo las Estrellas</h2>
+        <p class="section-subtitle">Pasa el ratón para conectar nuestras estrellas.</p>
+        <div class="starmap-container glass-panel">
+            <canvas id="starmap-canvas"></canvas>
+        </div>
+    </section>
+
     <!-- SECCIÓN 2: LÍNEA DE TIEMPO -->
     <section class="extended-section hidden-section" id="timeline-section">
         <h2 class="section-title">Nuestra Historia</h2>
@@ -134,9 +154,69 @@
                 <div class="img-placeholder">📷</div>
                 <p>Nuestra canción favorita.</p>
             </div>
-            <div class="gallery-item glass-panel">
-                <div class="img-placeholder">📷</div>
-                <p>Siempre juntos.</p>
+            <div class="gallery-item glass-panel voice-memo-container">
+                <div class="img-placeholder voice-btn" id="voice-memo-btn">
+                    <span>▶️ Nota de Voz</span>
+                </div>
+                <div class="waveforms" id="waveforms">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p>Una pequeña sorpresa auditiva.</p>
+                <audio id="voice-audio" preload="auto">
+                    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=message-tone-1-98444.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOBRES ÁBRELO CUANDO -->
+    <section class="extended-section hidden-section" id="open-when-section">
+        <h2 class="section-title">Ábrelo cuando...</h2>
+        <div class="open-when-grid">
+            <div class="mini-envelope" data-message="Recuerda que siempre estoy a tu lado. Todo mejorará, mi amor. ❤️">
+                <div class="mini-flap"></div>
+                <div class="mini-pocket"></div>
+                <span class="mini-label">Estés triste</span>
+            </div>
+            <div class="mini-envelope" data-message="Cierra los ojos e imagina que te estoy abrazando fuerte. ¡Te veo pronto! 🤗">
+                <div class="mini-flap"></div>
+                <div class="mini-pocket"></div>
+                <span class="mini-label">Me extrañes</span>
+            </div>
+            <div class="mini-envelope" data-message="Respira profundo. Sigo pensando que eres la mejor persona del mundo. 🥺">
+                <div class="mini-flap"></div>
+                <div class="mini-pocket"></div>
+                <span class="mini-label">Estés enojada(o)</span>
+            </div>
+        </div>
+        
+        <!-- Modal for Open When -->
+        <div class="open-when-modal" id="open-when-modal">
+            <div class="glass-card small-card">
+                <p id="open-when-text"></p>
+                <button class="glass-btn" id="close-open-when">Cerrar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 y 4. CANDADO Y PREGUNTA FINAL -->
+    <section class="extended-section hidden-section" id="lock-section">
+        <h2 class="section-title">Un secreto final...</h2>
+        
+        <div class="lock-container glass-panel" id="lock-container">
+            <p>Ingresa nuestra clave especial para abrirlo (Pista: 1234)</p>
+            <div class="lock-inputs">
+                <input type="password" id="password-input" maxlength="4" placeholder="****">
+                <button class="glass-btn" id="unlock-btn">Desbloquear 🔓</button>
+            </div>
+            <p id="lock-error" class="error-msg">Clave incorrecta.</p>
+        </div>
+
+        <div class="secret-question-container hidden-element" id="secret-question-container">
+            <h2 class="glow-text">¿Me perdonas?</h2>
+            <div class="question-buttons">
+                <button class="glass-btn yes-btn" id="yes-btn">¡SÍ!</button>
+                <button class="glass-btn no-btn" id="no-btn">No</button>
             </div>
         </div>
     </section>
@@ -152,9 +232,8 @@
     </section>
 
     <!-- Background Music (Audio) -->
-    <audio id="bg-music" loop preload="auto">
-        <!-- Música de piano romántica de Pixabay (libre de derechos) -->
-        <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_349d375bb4.mp3?filename=romantic-piano-114382.mp3" type="audio/mpeg">
+    <audio id="bg-music" loop preload="auto" autoplay>
+        <source src="risk-it-all.mp3.mp3" type="audio/mpeg">
     </audio>
 
     <script src="script.js"></script>

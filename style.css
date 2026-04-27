@@ -694,3 +694,276 @@ body {
         font-size: 2.8rem;
     }
 }
+
+/* -----------------------------
+   ADVANCED FEATURES (NEW)
+------------------------------ */
+
+/* 1. Music Player */
+.music-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    z-index: 50;
+}
+.vinyl-record {
+    width: 40px;
+    height: 40px;
+    background: #111;
+    border-radius: 50%;
+    border: 2px solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin 3s linear infinite;
+    animation-play-state: paused;
+}
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+.vinyl-center {
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.song-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+#play-pause-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* 2. Star Map */
+.starmap-container {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px;
+    margin-top: 30px;
+}
+#starmap-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+}
+.section-subtitle {
+    color: #ffb3c1;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* 3. Voice Memo */
+.voice-memo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.voice-btn {
+    cursor: pointer;
+    background: rgba(255, 77, 109, 0.2) !important;
+    border: 2px solid rgba(255, 77, 109, 0.5) !important;
+    transition: all 0.3s;
+}
+.voice-btn:hover {
+    background: rgba(255, 77, 109, 0.4) !important;
+    transform: scale(1.05);
+}
+.waveforms {
+    display: flex;
+    gap: 3px;
+    height: 30px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.waveforms span {
+    display: block;
+    width: 4px;
+    height: 5px;
+    background: #ff4d6d;
+    border-radius: 2px;
+    transition: height 0.1s ease;
+}
+.waveforms.playing span {
+    animation: wave 1s infinite ease-in-out;
+}
+.waveforms.playing span:nth-child(2) { animation-delay: 0.2s; }
+.waveforms.playing span:nth-child(3) { animation-delay: 0.4s; }
+.waveforms.playing span:nth-child(4) { animation-delay: 0.6s; }
+.waveforms.playing span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes wave {
+    0%, 100% { height: 5px; }
+    50% { height: 25px; }
+}
+
+/* 4. Open When Envelopes */
+.open-when-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+}
+.mini-envelope {
+    width: 140px;
+    height: 100px;
+    background: #7a0018;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    transition: transform 0.3s;
+}
+.mini-envelope:hover {
+    transform: translateY(-10px);
+}
+.mini-flap {
+    position: absolute;
+    top: 0; left: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-top: 50px solid #8e001c;
+    z-index: 2;
+}
+.mini-pocket {
+    position: absolute;
+    bottom: 0; left: 0;
+    border-left: 70px solid #630013;
+    border-right: 70px solid #630013;
+    border-bottom: 50px solid #590011;
+    border-top: 50px solid transparent;
+    z-index: 3;
+}
+.mini-label {
+    position: relative;
+    z-index: 4;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+.open-when-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.open-when-modal.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+.small-card {
+    max-width: 400px;
+    padding: 40px;
+}
+.small-card p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* 5 & 6. Lock and Question */
+.lock-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+#password-input {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 77, 109, 0.5);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 20px;
+    outline: none;
+    font-size: 1.2rem;
+    width: 100px;
+    text-align: center;
+}
+.error-msg {
+    color: #ff4d6d;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    opacity: 0;
+}
+.hidden-element {
+    display: none !important;
+}
+.secret-question-container {
+    text-align: center;
+    margin-top: 50px;
+}
+.question-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    position: relative;
+    height: 50px;
+}
+.yes-btn {
+    font-size: 1.5rem;
+    padding: 10px 40px;
+    background: #ff4d6d;
+    cursor: pointer;
+    z-index: 5;
+}
+.no-btn {
+    position: absolute;
+    left: 60%;
+    cursor: pointer;
+    z-index: 5;
+    transition: all 0.2s ease;
+}
+
+/* Confetti wrapper */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .music-player {
+        top: 10px; right: 10px;
+        padding: 5px 10px;
+        transform: scale(0.8);
+    }
+}

@@ -41,6 +41,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     createParticles();
 
+    // Intentar reproducir audio al más mínimo movimiento
+    let hasInteracted = false;
+    const startAudio = () => {
+        if(hasInteracted) return;
+        hasInteracted = true;
+        audio.volume = 0.4;
+        audio.play().then(() => {
+            const playBtn = document.getElementById('play-pause-btn');
+            const vinyl = document.getElementById('vinyl-record');
+            if(playBtn) playBtn.innerText = '⏸️';
+            if(vinyl) vinyl.classList.add('playing');
+        }).catch(e => console.log("Reproducción automática bloqueada por el navegador."));
+        
+        ['click', 'touchstart', 'mousemove', 'keydown', 'scroll'].forEach(evt => {
+            window.removeEventListener(evt, startAudio);
+        });
+    };
+
+    ['click', 'touchstart', 'mousemove', 'keydown', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, startAudio, { once: true });
+    });
+
     // Efecto de máquina de escribir
     function typeWriter(text, element, speed = 40) {
         let i = 0;
@@ -285,5 +307,224 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
         updateCounter();
+    }
+
+    // --- 1. Music Player Logic ---
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const vinylRecord = document.getElementById('vinyl-record');
+    
+    if(playPauseBtn) {
+        playPauseBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playPauseBtn.innerText = '⏸️';
+                vinylRecord.classList.add('playing');
+            } else {
+                audio.pause();
+                playPauseBtn.innerText = '▶️';
+                vinylRecord.classList.remove('playing');
+            }
+        });
+
+        // Sync vinyl with initial auto-play attempt from envelope click
+        audio.addEventListener('play', () => {
+            playPauseBtn.innerText = '⏸️';
+            vinylRecord.classList.add('playing');
+        });
+    }
+
+    // --- 2. Voice Memo Logic ---
+    const voiceBtn = document.getElementById('voice-memo-btn');
+    const voiceAudio = document.getElementById('voice-audio');
+    const waveforms = document.getElementById('waveforms');
+
+    if(voiceBtn) {
+        voiceBtn.addEventListener('click', () => {
+            if (voiceAudio.paused) {
+                // Pause background music to hear voice memo
+                audio.pause(); 
+                voiceAudio.play();
+                waveforms.classList.add('playing');
+                voiceBtn.querySelector('span').innerText = '⏸️ Pausar';
+            } else {
+                voiceAudio.pause();
+                waveforms.classList.remove('playing');
+                voiceBtn.querySelector('span').innerText = '▶️ Nota de Voz';
+            }
+        });
+
+        voiceAudio.addEventListener('ended', () => {
+            waveforms.classList.remove('playing');
+            voiceBtn.querySelector('span').innerText = '▶️ Nota de Voz';
+            // Resume bg music
+            audio.play();
+        });
+    }
+
+    // --- 3. Open When Envelopes ---
+    const miniEnvelopes = document.querySelectorAll('.mini-envelope');
+    const openWhenModal = document.getElementById('open-when-modal');
+    const openWhenText = document.getElementById('open-when-text');
+    const closeOpenWhen = document.getElementById('close-open-when');
+
+    miniEnvelopes.forEach(env => {
+        env.addEventListener('click', () => {
+            const msg = env.getAttribute('data-message');
+            openWhenText.innerText = msg;
+            openWhenModal.classList.add('visible');
+        });
+    });
+
+    if(closeOpenWhen) {
+        closeOpenWhen.addEventListener('click', () => {
+            openWhenModal.classList.remove('visible');
+        });
+    }
+
+    // --- 4. Star Map Logic ---
+    const canvas = document.getElementById('starmap-canvas');
+    if(canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = canvas.parentElement.clientWidth;
+        let height = 400; // fixed height based on CSS
+        canvas.width = width;
+        canvas.height = height;
+
+        const stars = [];
+        const numStars = 100;
+        let mouse = { x: null, y: null };
+
+        for(let i=0; i<numStars; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.5 + 0.5,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            });
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        canvas.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        function drawStars() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#fff';
+            
+            stars.forEach(star => {
+                star.x += star.vx;
+                star.y += star.vy;
+                
+                if(star.x < 0 || star.x > width) star.vx *= -1;
+                if(star.y < 0 || star.y > height) star.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Connect to mouse
+                if(mouse.x != null) {
+                    let dx = mouse.x - star.x;
+                    let dy = mouse.y - star.y;
+                    let distance = Math.sqrt(dx*dx + dy*dy);
+                    if(distance < 100) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 77, 109, ${1 - distance/100})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(star.x, star.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        window.addEventListener('resize', () => {
+            if(!canvas.parentElement) return;
+            width = canvas.parentElement.clientWidth;
+            canvas.width = width;
+        });
+    }
+
+    // --- 5. Digital Lock ---
+    const unlockBtn = document.getElementById('unlock-btn');
+    const pwdInput = document.getElementById('password-input');
+    const lockError = document.getElementById('lock-error');
+    const lockContainer = document.getElementById('lock-container');
+    const secretQuestion = document.getElementById('secret-question-container');
+
+    if(unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+            if(pwdInput.value === '1234') {
+                lockContainer.classList.add('hidden-element');
+                secretQuestion.classList.remove('hidden-element');
+            } else {
+                lockError.style.opacity = 1;
+                setTimeout(() => lockError.style.opacity = 0, 2000);
+            }
+        });
+    }
+
+    // --- 6. Escaping Button & Confetti ---
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+
+    if(noBtn) {
+        const moveNoButton = () => {
+            const container = secretQuestion;
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = 150; 
+            
+            const randomX = Math.random() * maxX - (maxX/2);
+            const randomY = (Math.random() * maxY) - 50;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        };
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton, {passive: true});
+    }
+
+    if(yesBtn) {
+        yesBtn.addEventListener('click', () => {
+            createConfetti();
+            yesBtn.innerText = "¡Sabía que dirías que sí! ❤️";
+            if(noBtn) noBtn.style.display = 'none';
+        });
+    }
+
+    function createConfetti() {
+        for(let i=0; i<100; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = -10 + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            document.body.appendChild(confetti);
+
+            const animation = confetti.animate([
+                { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+                { transform: `translate3d(${Math.random()*200 - 100}px, 100vh, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 1000,
+                easing: 'cubic-bezier(.37,0,.63,1)'
+            });
+
+            animation.onfinish = () => confetti.remove();
+        }
     }
 });
