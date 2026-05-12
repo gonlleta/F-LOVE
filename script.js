@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const particlesContainer = document.getElementById('particles');
 
     // Aquí puedes cambiar el mensaje que quieres dedicar
-    const message = "Desde el primer instante en que nuestros caminos se cruzaron, supe que mi vida no volvería a ser la misma. \n\nEres la luz que ilumina mis días más oscuros y la melodía que da ritmo a mi corazón. Cada momento a tu lado es un regalo, y quería crear este pequeño espacio en el universo digital solo para recordarte lo infinitamente especial que eres para mí.\n\nTe amo más de lo que cualquier palabra puede expresar. 💖";
+    const message = "Y bueno,  después de tanto me digne a hacerte algo lindo para vos, que me das cosas lindas todos los días, como tu amor, tu sonrisa, tu tan gran corazón que tenes, tu compresión hacia mi, tu paz cuando te peleo o me enojo solo, tu esperanza en mi, tu fe hacia mi sabiendo que aveces me cuesta tanto confiar en mi, y si ya vamos a hablar de las tantas cosas que me gustan de vos puedo nombrar también tu pelo, tu forma de ser, tu amabilidad hacia todos, como nunca queres excluir ni hacer sentir mal a nadie, como sos tan competitiva, como haces siempre para poder resolver y hacer todo lo que te propones, tu sentido del humor, tus chistes que aunque  muchas veces son malos, me hacen un muy mejor día.\n\nY aunque últimamente hablamos menos de lo que nos gustaría, seguimos teniendo esa relación que no la rompe nadie, porque lo nuestro ya no solo es  amor de adolescentes, es amor verdadero y lo se por la clase de casi pareja que somos, porque me demostras todo, y con todo me refiero a ese amor que me das todos los días aunque muchas veces te canse, pero bueno\n\nY se que la primera vez hice las cosas muy mal  y aunque no puedo arreglar nada, quiero hacer todo bien ahora, porque te amo con todo lo que soy y hasta lo que todavía no soy, y lo sabes porque siempre trato de recordártelo todos los días como vos a mi, y aunque ya no se que mas decir porque sabes que no soy muy bueno con las palabras te dejo unos recuerdos nuestros para que veas las cosas tan lindas que hicimos juntos en tanto tiempo que nos conocemos mi amor";
 
     let isOpened = false;
 
@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(hasInteracted) return;
         hasInteracted = true;
         audio.volume = 0.4;
+        audio.currentTime = 0; // Forzar inicio desde 0:00
         audio.play().then(() => {
             const playBtn = document.getElementById('play-pause-btn');
             const vinyl = document.getElementById('vinyl-record');
@@ -87,11 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 i++;
                 
                 // Variación aleatoria de velocidad para parecer más humano
-                let currentSpeed = speed + (Math.random() * 30 - 15);
+                let currentSpeed = speed + (Math.random() * 10 - 5);
                 
                 // Pausas largas en las comas o puntos
                 if(text.charAt(i-1) === '.' || text.charAt(i-1) === ',') {
-                    currentSpeed += 300;
+                    currentSpeed += 150;
                 }
 
                 setTimeout(type, currentSpeed);
@@ -128,6 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Intentar reproducir la música de fondo
         audio.volume = 0.4;
+        if (audio.paused) audio.currentTime = 0;
         const playPromise = audio.play();
         if (playPromise !== undefined) {
             playPromise.catch(e => console.log("La reproducción automática de audio fue bloqueada por el navegador."));
@@ -155,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 // Comienza a escribir el mensaje después de que la tarjeta se asienta
                 setTimeout(() => {
-                    typeWriter(message, typedMessage, 50);
+                    typeWriter(message, typedMessage, 30);
                 }, 1500);
 
             }, 800); // Retraso después de ocultar el sobre
